@@ -1,0 +1,45 @@
+{
+  "name": "powerbi-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for interacting with Power BI semantic models via DAX queries",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mcp-server-powerbi": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "power-bi",
+    "powerbi",
+    "dax",
+    "semantic-model",
+    "ai",
+    "claude"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/*.js",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "inspect": "ALLOWED_ORIGINS=http://127.0.0.1:6274 npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.10.0",
+    "@azure/msal-node": "^3.6.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "open": "^10.1.0",
+    "yargs": "^18.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/yargs": "^17.0.35",
+    "typescript": "^5.9.0"
+  }
+}
