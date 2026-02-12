@@ -30,11 +30,10 @@ You can optionally pass `--tenant <tenant-id>` for single-tenant or B2B scenario
 - Node.js 18+
 - An Azure/Microsoft Entra ID account with access to Power BI
 
-### Build
+### Install from npm
 
 ```bash
-npm install
-npm run build
+npm install -g powerbi-mcp-server
 ```
 
 ### Configure in Claude Code
@@ -45,9 +44,8 @@ Add to your Claude Code MCP settings (`~/.claude/settings.json` or project `.cla
 {
   "mcpServers": {
     "powerbi": {
-      "command": "node",
-      "args": ["/path/to/PowerBIMCP/dist/index.js", "--authentication", "interactive"],
-      "env": {}
+      "command": "npx",
+      "args": ["-y", "powerbi-mcp-server", "--authentication", "interactive"]
     }
   }
 }
@@ -59,9 +57,8 @@ For Azure CLI authentication (if you're already logged in via `az login`):
 {
   "mcpServers": {
     "powerbi": {
-      "command": "node",
-      "args": ["/path/to/PowerBIMCP/dist/index.js", "--authentication", "azcli"],
-      "env": {}
+      "command": "npx",
+      "args": ["-y", "powerbi-mcp-server", "--authentication", "azcli"]
     }
   }
 }
@@ -73,16 +70,20 @@ With a specific tenant:
 {
   "mcpServers": {
     "powerbi": {
-      "command": "node",
-      "args": [
-        "/path/to/PowerBIMCP/dist/index.js",
-        "--authentication", "interactive",
-        "--tenant", "your-tenant-id"
-      ],
-      "env": {}
+      "command": "npx",
+      "args": ["-y", "powerbi-mcp-server", "--authentication", "interactive", "--tenant", "your-tenant-id"]
     }
   }
 }
+```
+
+### Build from source
+
+```bash
+git clone https://github.com/mbmccormick/powerbi-mcp-server.git
+cd powerbi-mcp-server
+npm install
+npm run build
 ```
 
 ## Available Tools
@@ -147,8 +148,8 @@ Set `LOG_LEVEL=debug` for verbose logging:
 {
   "mcpServers": {
     "powerbi": {
-      "command": "node",
-      "args": ["/path/to/PowerBIMCP/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "powerbi-mcp-server", "--authentication", "interactive"],
       "env": {
         "LOG_LEVEL": "debug"
       }
